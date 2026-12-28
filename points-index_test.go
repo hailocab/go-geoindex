@@ -37,15 +37,15 @@ func TestKNearest(t *testing.T) {
 		index.Add(point)
 	}
 
-	assert.Equal(t, index.KNearest(charring, 3, Km(1), all), []Point{charring, embankment, leicester}, true)
-	assert.Equal(t, index.KNearest(charring, 5, Km(20), all), []Point{charring, embankment, leicester, coventGarden, picadilly}, true)
+	assert.Equal(t, []Point{charring, embankment, leicester}, index.KNearest(charring, 3, Km(1), all))
+	assert.Equal(t, []Point{charring, embankment, leicester, coventGarden, picadilly}, index.KNearest(charring, 5, Km(20), all))
 
 	noPicadilly := func(p Point) bool {
 		return !strings.Contains(p.Id(), "Piccadilly")
 	}
-	assert.Equal(t, index.KNearest(charring, 5, Km(20), noPicadilly), []Point{charring, embankment, leicester, coventGarden, westminster}, true)
+	assert.Equal(t, []Point{charring, embankment, leicester, coventGarden, westminster}, index.KNearest(charring, 5, Km(20), noPicadilly))
 
-	assert.Equal(t, index.KNearest(charring, 5, Km(20), all), []Point{charring, embankment, leicester, coventGarden, picadilly}, true)
+	assert.Equal(t, []Point{charring, embankment, leicester, coventGarden, picadilly}, index.KNearest(charring, 5, Km(20), all))
 	assert.Equal(t, len(index.KNearest(charring, 100, Km(1), all)), 9)
 }
 
